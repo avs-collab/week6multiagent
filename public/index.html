@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Homework Helper | Learn with confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">H</span><span>homework helper</span></div>
+        <div class="sidebar-label">Workspace</div>
+        <button class="new-chat" id="new-chat"><span>+</span> New conversation</button>
+        <div class="recent">
+          <div class="sidebar-label">Recent</div>
+          <button class="recent-item active"><span class="status-dot"></span><span>Untitled conversation</span></button>
+        </div>
+        <div class="sidebar-bottom"><div class="model-pill"><span class="pulse"></span><span>Live model</span><span class="model-name">GPT-4o mini</span></div></div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="topbar">
+          <div><div class="eyebrow">BC curriculum support</div><h1>Homework conversation</h1></div>
+          <div class="topbar-actions"><span class="connection"><span class="status-dot"></span>Ready to chat</span><button class="icon-button" id="clear-chat" aria-label="Clear conversation" title="Clear conversation">↺</button></div>
+        </header>
+
+        <div class="conversation" id="conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-kicker">Ready when you are</div>
+            <h2>What are we<br /><em>learning</em> today?</h2>
+            <p>Ask a question, work through an assignment, or get unstuck. Your homework helper will bring in the right subject specialist.</p>
+            <div class="suggestions"><button data-prompt="Help me turn a vague idea into a clear plan">Turn an idea into a plan <span>↗</span></button><button data-prompt="Give me three creative directions for a small project">Find creative directions <span>↗</span></button><button data-prompt="What should I focus on today?">Find my focus <span>↗</span></button></div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Message Helper" aria-label="Message Helper"></textarea><div class="composer-footer"><span class="hint">Enter to send <span class="key">↵</span></span><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form>
+          <div class="disclaimer">Helper can make mistakes. Check important information.</div>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Agent controls and trace">
+        <div class="inspector-heading">
+          <div class="eyebrow">Orchestrator</div>
+          <h2>Agent control</h2>
+        </div>
+        <section class="inspector-section">
+          <div class="section-heading"><span>Specialists</span><span class="enabled-count" id="enabled-count">5 / 5 on</span></div>
+          <p class="section-note">Choose which agents can receive the next prompt.</p>
+          <div class="agent-toggles" id="agent-toggles">
+            <label class="agent-toggle"><input type="checkbox" value="math" checked /><span class="toggle-mark"></span><span class="agent-icon">∑</span><span class="agent-label">Math</span><span class="toggle-state">ON</span></label>
+            <label class="agent-toggle"><input type="checkbox" value="science" checked /><span class="toggle-mark"></span><span class="agent-icon">✦</span><span class="agent-label">Science</span><span class="toggle-state">ON</span></label>
+            <label class="agent-toggle"><input type="checkbox" value="english" checked /><span class="toggle-mark"></span><span class="agent-icon">Aa</span><span class="agent-label">English</span><span class="toggle-state">ON</span></label>
+            <label class="agent-toggle"><input type="checkbox" value="social-studies" checked /><span class="toggle-mark"></span><span class="agent-icon">◎</span><span class="agent-label">Social Studies</span><span class="toggle-state">ON</span></label>
+            <label class="agent-toggle"><input type="checkbox" value="computer-science" checked /><span class="toggle-mark"></span><span class="agent-icon">&lt;/&gt;</span><span class="agent-label">Computer Science</span><span class="toggle-state">ON</span></label>
+          </div>
+        </section>
+        <section class="inspector-section trace-section">
+          <div class="section-heading"><span>Agent trace</span><span class="trace-live"><span class="status-dot"></span> Live</span></div>
+          <p class="section-note">See how the orchestrator directs your prompt.</p>
+          <div class="trace-list" id="trace-list"><div class="trace-empty">Your next prompt will appear here.</div></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/app.js?v=3"></script>
+  </body>
+</html>
